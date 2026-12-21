@@ -1,0 +1,22 @@
+# Environment / secrets — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.id_rsa*
+credentials.json
+.auth/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Local scratch
+tmp/
+temp/
+.cache/
