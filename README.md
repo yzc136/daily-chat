@@ -38,3 +38,7 @@ cd daily-chat
 ## 隐私
 
 仓库当前为公开。不要写入密码、token、密钥、完整证件号、未脱敏的私人联系方式，或其他不适合公开的内容。密钥类文件已列入 `.gitignore`。
+
+## 其他说明
+
+- [OpenClaw 安装与 Slack 接入](docs/Slack接入OpenClaw.md)
