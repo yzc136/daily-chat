@@ -42,3 +42,4 @@ cd daily-chat
 ## 其他说明
 
 - [OpenClaw 安装与 Slack 接入](docs/Slack接入OpenClaw.md)
+- [Grok Bot 工作室助手说明](docs/Grok%20Bot工作室助手说明.md)
