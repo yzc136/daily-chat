@@ -6,6 +6,52 @@
 
 多数技能带了禁止自动调用。你不点名，Agent 不会自己用，也不会因此占上下文。只说「帮我对齐一下需求」通常叫不起来，要写出技能名。
 
+更新日期：2026-12-25（Asia/Shanghai）。
+
+## 在 Windows 上安装 Matt 的 skill
+
+最新的 `skills` 安装器要求 Node.js `>= 22.20.0`。本机如果还在用 Node 18，先用 nvm 另装 Node 22，再安装技能。装完后可以切回原来的 Node 版本，Cursor 读的是技能文件，不依赖安装时用的 Node。
+
+在 PowerShell 里按顺序执行：
+
+```powershell
+nvm list
+nvm install 22.24.0
+nvm use 22.24.0
+node -v
+```
+
+`node -v` 应显示 `v22.24.0` 或更高。`nvm use` 如果提示没有权限，用管理员身份重新打开 PowerShell 再执行。
+
+如果直接运行 `npm` 或 `npx` 时，PowerShell 提示无法加载 `npm.ps1`，改用：
+
+```powershell
+npm.cmd -v
+npx.cmd --version
+```
+
+然后安装 Matt 的正式技能。下面这条会装到当前用户目录 `~\.agents\skills`，Cursor 可以全局读取：
+
+```powershell
+npx.cmd --yes skills@latest add mattpocock/skills -g -a cursor --copy -y --skill ask-matt code-review codebase-design diagnosing-bugs domain-modeling grill-with-docs implement implement-spec improve-codebase-architecture pr prototype research retro setup-matt-pocock-skills tdd to-spec to-tickets triage wayfinder wizard grill-me grilling handoff teach to-questionnaire wait-what writing-for-agents
+```
+
+装完后核对：
+
+```powershell
+npx.cmd --yes skills@latest ls -g -a cursor
+```
+
+列表里应能看到 `grill-me`、`grill-with-docs`、`to-spec`、`to-tickets`、`tdd`、`handoff`、`retro`、`improve-codebase-architecture`。然后完全退出并重新打开 Cursor，在 Agent 对话里输入 `/grill-me`。
+
+如果其他项目还要 Node 18：
+
+```powershell
+nvm use 18.20.8
+```
+
+这次安装的是 Matt 仓库里的正式技能，不含仍在打磨的技能，也不含杂项技能。两套 `tdd` 同时存在时，调用前先确认列表里选中的是 Matt 的还是 pstack 的。
+
 ## 怎么调用
 
 先确认技能装在哪个工具里。同一个技能，在 Cursor 和 Codex 里的写法不同。
@@ -123,3 +169,6 @@ pstack 先跑一次：
 - `/to-spec` 或 `/to-tickets` 让你先设置：先跑 `/setup-matt-pocock-skills`。
 - 两个 `tdd` 同时出现：看清来源后再选。
 - 当前是 Cloud Agent，列表里没有你本机装的技能：到 Settings → Agents 打开 Sync Skills for Cloud Agents，或把技能放进项目的 `.cursor/skills/`。
+- `npx skills@latest` 报 `styleText` 或 `EBADENGINE`：当前 Node 低于 22.20。先 `nvm use` 到 Node 22，再重新安装。
+- PowerShell 提示无法加载 `npm.ps1` 或 `npx.ps1`：改用 `npm.cmd` 和 `npx.cmd`。
+- 刚装完 Cursor 里看不到技能：完全退出 Cursor 再打开。
